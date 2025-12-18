@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEXUS PRIME - CLOUD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Orbitron:wght@500;700;900&family=Courier+Prime&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="ambient-bg"></div>
+    <div id="grid-overlay"></div>
+    
+    <header>
+        <div class="logo"><i class="ri-gamepad-fill"></i> NEXUS<span>PRIME</span></div>
+        
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <div id="admin-tools" class="admin-hidden">
+                <button class="btn-icon-only" onclick="window.exportData()" title="Backup Data">
+                    <i class="ri-download-cloud-2-line"></i>
+                </button>
+                <button class="btn-icon-only" onclick="document.getElementById('restore-input').click()" title="Restore Data">
+                    <i class="ri-upload-cloud-2-line"></i>
+                </button>
+                <input type="file" id="restore-input" style="display:none" accept=".json" onchange="window.importData(this)">
+
+                <button id="add-course-btn" class="btn" onclick="window.openModal()">
+                    <i class="ri-add-circle-line"></i> New Op
+                </button>
+            </div>
+            
+            <div id="mode-indicator" class="status-badge">LOCKED</div>
+        </div>
+    </header>
+
+    <div id="app-container">
+        <div id="home-view">
+            <div class="controls-bar">
+                <h1 class="page-title">Mission Select</h1>
+                <button class="btn-outline" onclick="window.requestOverride()" id="admin-btn">
+                    <i class="ri-shield-keyhole-line"></i> OVERRIDE PROTOCOL
+                </button>
+            </div>
+            <div class="course-grid" id="course-list-container"></div>
+        </div>
+
+        <div id="sub-course-view" class="hidden">
+            <div style="margin-bottom: 20px;">
+                <button class="btn-outline" onclick="window.goBackToHome()">
+                    <i class="ri-arrow-left-line"></i> Back to Base
+                </button>
+            </div>
+            <div class="controls-bar">
+                <div>
+                    <h1 class="page-title" id="parent-course-title">Operation Title</h1>
+                    <p class="subtitle-text">SELECT SECTOR</p>
+                </div>
+            </div>
+            <div class="course-grid" id="sub-course-container"></div>
+        </div>
+
+        <div id="classroom-view" class="hidden">
+            <div style="margin-bottom: 15px;">
+                <button class="btn-outline" onclick="window.goBackFromClassroom()">
+                    <i class="ri-arrow-left-line"></i> Return
+                </button>
+            </div>
+            <div class="classroom-layout">
+                <main class="player-stage">
+                    <div class="video-wrapper">
+                        <div id="youtube-player"></div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <h2 id="active-video-title">Target Video</h2>
+                        <p id="active-context-title">Context</p>
+                    </div>
+                </main>
+                
+                <aside class="glass-panel playlist-panel">
+                    <div class="panel-header" style="background:#000;">
+                        <i class="ri-list-check-2"></i> OBJECTIVES
+                    </div>
+                    <div class="playlist-items" id="playlist-container"></div>
+                </aside>
+
+                <aside class="glass-panel notes-panel">
+                    <div class="panel-header">
+                        <i class="ri-sticky-note-line"></i> TACTICAL LOG 
+                        <span id="save-status" style="margin-left:auto; font-size:0.6rem; color:#666;">LOCAL STORAGE</span>
+                    </div>
+                    <textarea id="user-notes" placeholder="// Awaiting input..."></textarea>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <h2 class="modal-title">INITIALIZE NEW OP</h2>
+            <input type="text" id="new-title" placeholder="Operation Title">
+            <input type="text" id="new-image" placeholder="Cover Image URL">
+            <textarea id="new-desc" rows="2" placeholder="Briefing..."></textarea>
+            
+            <div style="display:flex; gap:10px; margin-bottom:15px;">
+                <button id="btn-mode-direct" class="btn-outline mode-active" onclick="window.setMode('direct')">Single List</button>
+                <button id="btn-mode-sector" class="btn-outline" onclick="window.setMode('sector')">Multi-Sector</button>
+            </div>
+
+            <div id="form-direct-area">
+                <div id="video-inputs-container"></div>
+                <button class="btn-outline full-width" onclick="window.addVideoRow('video-inputs-container')">+ Add Video Slot</button>
+            </div>
+
+            <div id="form-sector-area" class="hidden">
+                <div id="sector-inputs-container"></div>
+                <button class="btn full-width" onclick="window.addSectorBlock()">+ Add New Sector</button>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-outline" onclick="window.closeModal()">Cancel</button>
+                <button class="btn" onclick="window.saveNewCourse()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pin-modal" class="modal-overlay">
+        <div class="pin-content">
+            <div style="margin-bottom: 15px;">
+                <i class="ri-fingerprint-line" style="font-size: 2.5rem; color: var(--secondary);"></i>
+            </div>
+            <h3 class="pin-title">SECURITY CLEARANCE</h3>
+            <p style="color:#666; font-size:0.75rem; margin-bottom:20px; font-family:var(--font-mono);">ENTER PASSCODE</p>
+            
+            <input type="password" id="pin-input" maxlength="4" placeholder="• • • •" readonly>
+            
+            <div class="pin-numpad">
+                <button onclick="window.addPin(1)">1</button>
+                <button onclick="window.addPin(2)">2</button>
+                <button onclick="window.addPin(3)">3</button>
+                <button onclick="window.addPin(4)">4</button>
+                <button onclick="window.addPin(5)">5</button>
+                <button onclick="window.addPin(6)">6</button>
+                <button onclick="window.addPin(7)">7</button>
+                <button onclick="window.addPin(8)">8</button>
+                <button onclick="window.addPin(9)">9</button>
+                <button onclick="window.clearPin()" class="btn-pin-clear"><i class="ri-delete-back-2-line"></i></button>
+                <button onclick="window.addPin(0)">0</button>
+                <button onclick="window.submitPin()" class="btn-pin-enter"><i class="ri-check-line"></i></button>
+            </div>
+            
+            <button class="btn-text-cancel" onclick="window.closePinModal()">ABORT AUTHENTICATION</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
