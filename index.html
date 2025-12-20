@@ -26,7 +26,7 @@
                 <input type="file" id="restore-input" style="display:none" accept=".json" onchange="window.importData(this)">
 
                 <button id="add-course-btn" class="btn" onclick="window.openModal()">
-                    <i class="ri-add-circle-line"></i> New Op
+                    <i class="ri-add-circle-line"></i> NEW OP
                 </button>
             </div>
             
@@ -47,8 +47,8 @@
 
         <div id="sub-course-view" class="hidden">
             <div style="margin-bottom: 20px;">
-                <button class="btn-outline" onclick="window.goBackToHome()">
-                    <i class="ri-arrow-left-line"></i> Back to Base
+                <button class="btn-outline" id="btn-back-nav" onclick="window.goBackToHome()">
+                    <i class="ri-arrow-left-line"></i> BACK TO BASE
                 </button>
             </div>
             <div class="controls-bar">
@@ -63,7 +63,7 @@
         <div id="classroom-view" class="hidden">
             <div style="margin-bottom: 15px;">
                 <button class="btn-outline" onclick="window.goBackFromClassroom()">
-                    <i class="ri-arrow-left-line"></i> Return
+                    <i class="ri-arrow-left-line"></i> RETURN TO SECTOR
                 </button>
             </div>
             <div class="classroom-layout">
@@ -71,15 +71,15 @@
                     <div class="video-wrapper">
                         <div id="youtube-player"></div>
                     </div>
-                    <div style="margin-top: 10px;">
+                    <div style="margin-top: 15px;">
                         <h2 id="active-video-title">Target Video</h2>
-                        <p id="active-context-title">Context</p>
+                        <div id="active-context-title">Context</div>
                     </div>
                 </main>
                 
                 <aside class="glass-panel playlist-panel">
-                    <div class="panel-header" style="background:#000;">
-                        <i class="ri-list-check-2"></i> OBJECTIVES
+                    <div class="panel-header">
+                        <i class="ri-list-check-2"></i> MISSION OBJECTIVES
                     </div>
                     <div class="playlist-items" id="playlist-container"></div>
                 </aside>
@@ -87,9 +87,9 @@
                 <aside class="glass-panel notes-panel">
                     <div class="panel-header">
                         <i class="ri-sticky-note-line"></i> TACTICAL LOG 
-                        <span id="save-status" style="margin-left:auto; font-size:0.6rem; color:#666;">LOCAL STORAGE</span>
+                        <span style="margin-left:auto; font-size:0.6rem; color:#666;">AUTO-SAVE</span>
                     </div>
-                    <textarea id="user-notes" placeholder="// Awaiting input..."></textarea>
+                    <textarea id="user-notes" placeholder="// Log observations here..."></textarea>
                 </aside>
             </div>
         </div>
@@ -97,29 +97,51 @@
 
     <div id="modal-overlay" class="modal-overlay">
         <div class="modal-content">
-            <h2 class="modal-title">INITIALIZE NEW OP</h2>
-            <input type="text" id="new-title" placeholder="Operation Title">
-            <input type="text" id="new-image" placeholder="Cover Image URL">
-            <textarea id="new-desc" rows="2" placeholder="Briefing..."></textarea>
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-heading-text">INITIALIZE NEW OPERATION</h2>
+                <button class="btn-icon-only" onclick="window.closeModal()" style="border:none; background:transparent;"><i class="ri-close-line" style="font-size:1.5rem;"></i></button>
+            </div>
             
-            <div style="display:flex; gap:10px; margin-bottom:15px;">
-                <button id="btn-mode-direct" class="btn-outline mode-active" onclick="window.setMode('direct')">Single List</button>
-                <button id="btn-mode-sector" class="btn-outline" onclick="window.setMode('sector')">Multi-Sector</button>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label class="input-label">Operation Codename</label>
+                    <input type="text" id="new-title" placeholder="e.g. VALORANT MASTERCLASS">
+                </div>
+                
+                <div style="display:grid; grid-template-columns: 1fr; gap:15px; margin-bottom:15px;">
+                    <div>
+                        <label class="input-label">Cover Image URL</label>
+                        <input type="text" id="new-image" placeholder="https://...">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Mission Briefing</label>
+                    <textarea id="new-desc" placeholder="Brief description of the course..."></textarea>
+                </div>
+
+                <div style="border-top: 1px solid #333; margin: 20px 0; padding-top: 20px;">
+                    <label class="input-label" style="margin-bottom:10px;">Structure Type</label>
+                    <div class="mode-switcher">
+                        <button id="btn-mode-direct" class="mode-btn active" onclick="window.setMode('direct')"><i class="ri-film-line"></i> Direct Video List</button>
+                        <button id="btn-mode-sector" class="mode-btn" onclick="window.setMode('sector')"><i class="ri-folder-open-line"></i> Multi-Sector (Folders)</button>
+                    </div>
+
+                    <div id="form-direct-area">
+                        <div id="video-inputs-container"></div>
+                        <button class="btn-outline full-width" onclick="window.addVideoRow('video-inputs-container')">+ Add Video Slot</button>
+                    </div>
+
+                    <div id="form-sector-area" class="hidden">
+                        <div id="sector-inputs-container"></div>
+                        <button class="btn full-width" onclick="window.addSectorBlock()" style="background:#222; border:1px dashed #555;">+ Add New Sector Folder</button>
+                    </div>
+                </div>
             </div>
 
-            <div id="form-direct-area">
-                <div id="video-inputs-container"></div>
-                <button class="btn-outline full-width" onclick="window.addVideoRow('video-inputs-container')">+ Add Video Slot</button>
-            </div>
-
-            <div id="form-sector-area" class="hidden">
-                <div id="sector-inputs-container"></div>
-                <button class="btn full-width" onclick="window.addSectorBlock()">+ Add New Sector</button>
-            </div>
-
-            <div class="modal-actions">
-                <button class="btn-outline" onclick="window.closeModal()">Cancel</button>
-                <button class="btn" onclick="window.saveNewCourse()">Confirm</button>
+            <div class="modal-footer">
+                <button class="btn-outline" onclick="window.closeModal()">Abort</button>
+                <button class="btn" onclick="window.saveNewCourse()">Confirm & Save</button>
             </div>
         </div>
     </div>
