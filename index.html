@@ -47,14 +47,14 @@
 
         <div id="sub-course-view" class="hidden">
             <div style="margin-bottom: 20px;">
-                <button class="btn-outline" id="btn-back-nav" onclick="window.goBackToHome()">
-                    <i class="ri-arrow-left-line"></i> BACK TO BASE
+                <button class="btn-outline" id="btn-back-nav" onclick="window.goBack()">
+                    <i class="ri-arrow-left-line"></i> RETURN
                 </button>
             </div>
             <div class="controls-bar">
                 <div>
                     <h1 class="page-title" id="parent-course-title">Operation Title</h1>
-                    <p class="subtitle-text">SELECT SECTOR</p>
+                    <p class="subtitle-text">SECTOR COMMAND</p>
                 </div>
             </div>
             <div class="course-grid" id="sub-course-container"></div>
@@ -63,7 +63,7 @@
         <div id="classroom-view" class="hidden">
             <div style="margin-bottom: 15px;">
                 <button class="btn-outline" onclick="window.goBackFromClassroom()">
-                    <i class="ri-arrow-left-line"></i> RETURN TO SECTOR
+                    <i class="ri-arrow-left-line"></i> DISENGAGE
                 </button>
             </div>
             <div class="classroom-layout">
@@ -79,7 +79,7 @@
                 
                 <aside class="glass-panel playlist-panel">
                     <div class="panel-header">
-                        <i class="ri-list-check-2"></i> MISSION OBJECTIVES
+                        <i class="ri-list-check-2"></i> OBJECTIVES
                     </div>
                     <div class="playlist-items" id="playlist-container"></div>
                 </aside>
@@ -121,20 +121,12 @@
                 </div>
 
                 <div style="border-top: 1px solid #333; margin: 20px 0; padding-top: 20px;">
-                    <label class="input-label" style="margin-bottom:10px;">Structure Type</label>
-                    <div class="mode-switcher">
-                        <button id="btn-mode-direct" class="mode-btn active" onclick="window.setMode('direct')"><i class="ri-film-line"></i> Direct Video List</button>
-                        <button id="btn-mode-sector" class="mode-btn" onclick="window.setMode('sector')"><i class="ri-folder-open-line"></i> Multi-Sector (Folders)</button>
-                    </div>
-
-                    <div id="form-direct-area">
-                        <div id="video-inputs-container"></div>
-                        <button class="btn-outline full-width" onclick="window.addVideoRow('video-inputs-container')">+ Add Video Slot</button>
-                    </div>
-
-                    <div id="form-sector-area" class="hidden">
-                        <div id="sector-inputs-container"></div>
-                        <button class="btn full-width" onclick="window.addSectorBlock()" style="background:#222; border:1px dashed #555;">+ Add New Sector Folder</button>
+                    <label class="input-label" style="margin-bottom:10px;">Structure Build</label>
+                    <div id="sector-inputs-container"></div>
+                    
+                    <div class="hybrid-btn-group" style="margin-top:20px; border-top:1px dashed #333; padding-top:15px;">
+                        <button class="btn full-width" onclick="window.addSectorBlock('sector-inputs-container')" style="background:#222; border:1px solid #444;">+ Add Folder (Sector)</button>
+                        <button class="btn full-width" onclick="window.addVideoRow('sector-inputs-container')" style="background:#111; border:1px solid #333;">+ Add Video (Direct)</button>
                     </div>
                 </div>
             </div>
